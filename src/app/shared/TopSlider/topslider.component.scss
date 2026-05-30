@@ -1,0 +1,54 @@
+// Keeping your precise design tokens, sizing metrics, and responsive classes completely intact
+#topSliderCarousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  .carousel-item {
+    img {
+      object-fit: cover;
+      height: 400px;
+      width: 100%;
+    }
+  }
+
+  .carousel-caption {
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 8px;
+    padding: 20px;
+    bottom: 40px;
+    text-align: left;
+    max-width: 600px;
+    left: 10%;
+
+    .slider-title {
+      color: #ffffff;
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .slider-desc {
+      color: #f8f9fa;
+      font-size: 1rem;
+      line-height: 1.4;
+      margin-bottom: 15px;
+    }
+
+    .slider-btn {
+      background-color: #E77000 !important;
+      border-color: #E77000 !important;
+      font-weight: 500;
+      padding: 8px 20px;
+      
+      &:hover {
+        background-color: #c96100 !important;
+        border-color: #c96100 !important;
+      }
+    }
+  }
+
+  .structural-fallback {
+    background-color: #212529;
+  }
+}

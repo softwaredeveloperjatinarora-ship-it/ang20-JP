@@ -1,0 +1,366 @@
+/* Journal Page Custom Navigation Styles */
+
+/* ============ Base Styles ============ */
+.journal-page-custom-nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+
+  nav {
+    margin: 0;
+    padding: 0;
+
+    &::after {
+      content: '';
+      display: table;
+      clear: both;
+    }
+  }
+}
+
+/* ============ Menu Styles ============ */
+.journal-page-custom-nav nav {
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    position: relative;
+
+    li {
+      margin: 0;
+      display: inline-block;
+      position: relative;
+
+      &.nextdrop {
+        > a {
+          display: block;
+          text-decoration: none;
+          margin: 8px 4px;
+          padding: 3px 14px;
+          color: #000000;
+          border-radius: 14px;
+
+          &.dropa {
+            display: flex;
+            align-items: center;
+
+            svg {
+              margin-left: 8px;
+              transition: transform 0.3s ease;
+            }
+          }
+        }
+      }
+    }
+
+    a {
+      display: block;
+      text-decoration: none;
+      margin: 8px 4px;
+      padding: 3px 14px;
+      font-size: 14px;
+      border-radius: 14px;
+      color: #000000;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.15);
+        cursor: pointer;
+      }
+    }
+
+    /* Nested dropdown styles */
+    ul {
+      display: none;
+      position: absolute;
+      z-index: 9;
+      width: max-content;
+      background-color: #e47200;
+
+      li {
+        float: none;
+        display: list-item;
+        position: relative;
+
+        a {
+          display: block;
+          text-decoration: none;
+          margin: 0;
+          padding: 14px;
+          color: #fff;
+          font-size: 14px;
+          border-radius: 0;
+
+          &:hover {
+            background: rgba(0, 0, 0, 0.15);
+          }
+        }
+
+        /* Nested submenu positioning */
+        ul {
+          li {
+            position: relative;
+            top: -60px;
+            left: 170px;
+          }
+        }
+      }
+    }
+
+    /* Show dropdown on hover (desktop) */
+    li:hover > ul {
+      display: inherit;
+    }
+  }
+}
+
+/* ============ Mobile Navigation Icon Styles ============ */
+.mobile-nav-icon {
+  display: inline-block;
+
+  .bar1,
+  .bar2,
+  .bar3 {
+    width: 30px;
+    height: 3px;
+    background-color: #fff;
+    margin: 6px 0;
+    transition: all 0.4s ease;
+  }
+
+  &.change {
+    .bar1 {
+      transform: translate(0, 8px) rotate(-45deg);
+      width: 20px;
+    }
+
+    .bar2 {
+      opacity: 0;
+      width: 20px;
+    }
+
+    .bar3 {
+      transform: translate(0, -10px) rotate(45deg);
+      width: 20px;
+    }
+  }
+}
+
+/* ============ Toggle & Checkbox Styles ============ */
+.journal-page-custom-nav {
+  .toggle,
+  [id^='drop'] {
+    display: none;
+  }
+
+  .toggle {
+    &[for='drop'] {
+      display: none;
+    }
+  }
+}
+
+/* ============ Large Screen Styles (1180px and above) ============ */
+@media (min-width: 1181px) {
+  .journal-page-custom-nav nav a {
+    padding: 3px 14px;
+    font-size: 14px;
+  }
+}
+
+/* ============ Medium Screen Styles (992px to 1180px) ============ */
+@media (max-width: 1180px) {
+  .journal-page-custom-nav nav a {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+}
+
+/* ============ Mobile Styles (up to 992px) ============ */
+@media (max-width: 992px) {
+  .journal-page-custom-nav {
+    justify-content: flex-end;
+
+    .toggle,
+    [id^='drop'] {
+      display: block;
+    }
+
+    .toggle {
+      background-color: rgba(0, 0, 0, 0.15);
+      padding: 10px;
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      margin: 0;
+      text-align: right;
+      cursor: pointer;
+
+      &[for='drop'] {
+        padding: 10px;
+      }
+    }
+
+    .menu {
+      display: none;
+      width: 100%;
+    }
+
+    [id^='drop']:checked + .menu {
+      display: block;
+      width: 100%;
+    }
+
+    nav {
+      margin: 0;
+
+      ul {
+        li {
+          display: block;
+          width: 100%;
+
+          /* Dropdown menu items */
+          a {
+            display: block;
+            padding: 14px 20px;
+
+            &.dropa {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+
+              svg {
+                margin-left: 8px;
+              }
+            }
+          }
+
+          /* Nested submenu styles */
+          &.nextdrop {
+            > input[type='checkbox']:checked + ul {
+              display: block;
+            }
+          }
+
+          /* Submenu padding adjustments */
+          ul {
+            position: static;
+            background-color: rgba(0, 0, 0, 0.2);
+            width: 100%;
+            float: none;
+            color: #ffffff;
+            display: none;
+
+            li {
+              display: block;
+              width: 100%;
+              position: static;
+              float: none;
+
+              a {
+                padding: 0 40px;
+                color: #fff;
+                background-color: rgba(0, 0, 0, 0.2);
+
+                &:hover {
+                  background-color: #000000;
+                }
+              }
+
+              /* Third level submenu */
+              ul {
+                li {
+                  a {
+                    padding: 0 80px;
+                  }
+                }
+              }
+            }
+          }
+
+          /* Hide nested hovers on mobile */
+          &:hover > ul {
+            display: none;
+          }
+        }
+      }
+
+      /* Hover effects for mobile dropdowns */
+      a:hover,
+      ul ul ul a {
+        background-color: #000000;
+      }
+    }
+  }
+}
+
+/* ============ Extra Small Screens (up to 330px) ============ */
+@media (max-width: 330px) {
+  .journal-page-custom-nav nav ul li {
+    display: block;
+    width: 94%;
+  }
+}
+
+/* ============ Fixed Navigation Styles ============ */
+.journal-page-custom-nav.fixed-nav {
+  position: fixed;
+  width: 100%;
+  z-index: 9;
+  top: 120px;
+}
+
+/* ============ Accessibility & Utility Styles ============ */
+.position-relative {
+  position: relative;
+}
+
+.position-absolute {
+  position: absolute;
+}
+
+.top-0 {
+  top: 0;
+}
+
+.start-100 {
+  left: 100%;
+}
+
+.translate-middle {
+  transform: translate(-50%, -50%);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.35em 0.65em;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.rounded-pill {
+  border-radius: 25rem;
+}
+
+.bg-danger {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

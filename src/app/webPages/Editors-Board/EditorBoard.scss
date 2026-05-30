@@ -1,0 +1,36 @@
+// Retained original UI styling
+.accordionColor {
+    background-color: #FDFFF7 !important;
+}
+
+// Added scoping to prevent global leakage in the LPU portal
+:host {
+    display: block;
+
+    .sect-president {
+        margin-bottom: 2rem;
+        
+        h3 {
+            font-size: 1.25rem;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+        
+        h4 {
+            font-size: 1rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        p {
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+    }
+
+    .small-heading {
+        font-size: 0.9rem;
+        margin-left: 5px;
+        color: #F58220; // LPU Brand secondary
+    }
+}

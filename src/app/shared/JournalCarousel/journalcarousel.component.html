@@ -1,0 +1,94 @@
+<div class="box">
+  @if (isDataReady && slides.length > 0) {
+    <swiper-container 
+      slides-per-view="1"
+      space-between="10"
+      navigation="true"
+      pagination="false"
+      autoplay-delay="8000"
+      breakpoints='{"768": {"slidesPerView": 1}, "1024": {"slidesPerView": 3}}'
+      class="mySwiper">
+      
+      @for (slide of slides; track slide.id; let i = $index) {
+        <swiper-slide>
+          <div class="booka">
+            <div class="cover" [ngStyle]="{'background-color': getBackgroundColor(i)}">
+              <div class="JournalTitle">
+                <h4 class="fs-4">{{ slide.journalTitle }}</h4>
+              </div>
+              <div class="containera">
+                <div class="about">
+                  <div class="pic">
+                    <img [src]="serverUrl + slide.imageUrl"
+                         [ngClass]="{'hidden': imageLoadError[i]}" 
+                         (error)="handleImageError(i)" />
+                    @if (imageLoadError[i]) {
+                      <p class="error-message">Error loading image</p>
+                    }
+                  </div>
+                  <div class="text">
+                    <p>
+                      {{ slide.subTitle | slice:0:60 }}...
+                      <a class="ms-3 mt-2 btn badge bg-danger" (click)="navigateToUrl(slide.id)"> Read More</a>
+                    </p>
+                    <button class="btn" (click)="navigateToUrl(slide.id)">See The Journal</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </swiper-slide>
+      }
+    </swiper-container>
+  } @else {
+    <div class="text-center p-5">
+      <div class="spinner-border text-danger" role="status"></div>
+      <p>Loading Journals...</p>
+    </div>
+  }
+</div>
+
+<!-- <div class="box">
+  @if (slides.length > 0) {
+    <ngx-slick-carousel class="carousel" #slickModel="slick-carousel" [config]="slideConfig">
+      @for (slide of slides; track slide.id; let i = $index) {
+        <div class="book slide" ngxSlickItem>
+          <div class="booka">
+            <div class="cover" [ngStyle]="{'background-color': getBackgroundColor(i)}">
+              <div class="JournalTitle">
+                <h4 class="fs-4">{{ slide.journalTitle }}</h4>
+              </div>
+              <div class="containera">
+                <div class="about">
+                  <div class="pic">
+                    <img [src]="slide.isFallback ? slide.imageUrl : serverUrl + slide.imageUrl"
+                         (error)="handleImageError(i)" 
+                         [alt]="slide.journalTitle" />
+                  </div>
+                  <div class="text">
+                    <p>
+                      {{ slide.subTitle | slice:0:50 }}{{ slide.subTitle.length > 50 ? '...' : '' }}
+                      @if (slide.subTitle.length > 50) {
+                        <a class="ms-3 mt-2 btn badge bg-danger" (click)="navigateToUrl(slide.id)"> Read More</a>
+                      }
+                    </p>
+                    <button class="btn" (click)="navigateToUrl(slide.id)">See The Journal</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </ngx-slick-carousel>
+
+    <div class="custom-prev-arrow" (click)="slickModel.slickPrev()">
+      <img src="assets/images/icon/left-arrow.svg" alt="Prev">
+    </div>
+    <div class="custom-next-arrow" (click)="slickModel.slickNext()">
+      <img src="assets/images/icon/right-arrow.svg" alt="Next">
+    </div>
+  } @else {
+    <div class="text-center p-5">Loading Journals...</div>
+  }
+</div> -->

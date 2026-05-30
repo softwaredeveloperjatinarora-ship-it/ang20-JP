@@ -1,0 +1,421 @@
+/* Manuscript-Details.component.scss */
+
+.table-responsive table {
+  width: 100%;
+  table-layout: fixed; // Important: Forces the table to respect the defined widths
+
+  th,
+  td {
+    // Essential properties for wrapping long strings in a fixed layout:
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-all;
+
+    vertical-align: top;
+    padding: 8px;
+  }
+}
+
+// Optional: Define consistent widths for better control. 
+// These widths should total 100%. Adjust based on your 8-column layout.
+.table-responsive thead th:nth-child(1),
+// Journal Title
+.table-responsive tbody td:nth-child(1) {
+  width: 12%;
+}
+
+.table-responsive thead th:nth-child(4),
+// Submitted User Email
+.table-responsive tbody td:nth-child(4) {
+  width: 15%;
+}
+
+.table-responsive thead th:nth-child(7),
+// File Download (needs less space)
+.table-responsive tbody td:nth-child(7) {
+  width: 10%;
+}
+
+.table-responsive thead th:nth-child(8),
+// Reviewer Status (Emails)
+.table-responsive tbody td:nth-child(8) {
+  width: 15%;
+}
+
+.table-responsive thead th:last-child,
+// Action column
+.table-responsive tbody td:last-child {
+  width: 10%;
+}
+
+
+
+.blockHeight {
+  height: 100rem;
+}
+
+.SectionContainer {
+  margin-bottom: 10rem !important;
+  padding: auto;
+}
+
+.custom-modal {
+  background: rgba(255, 255, 255, 0.95);
+  /* Light transparency */
+  border-radius: 10px;
+  /* Rounded corners for a smooth look */
+  padding: 20px;
+  /* Minimal padding */
+  margin: 5px;
+  /* Minor margin around modal */
+}
+
+.modal-xl {
+  max-width: 95%;
+  /* Modal width covers most of the screen */
+}
+
+.row {
+  margin-bottom: 15px;
+  /* Space between rows */
+}
+
+.mb-3 {
+  margin-bottom: 15px;
+  /* Space between form elements */
+}
+
+.DBlock {
+  display: block !important;
+}
+
+.DNone {
+  display: ' ' !important;
+}
+
+.custom-paginator {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.custom-paginator button {
+  margin: 0 5px;
+  padding: 5px 10px;
+}
+
+.custom-paginator .active {
+  font-weight: bold;
+  color: white;
+  // background-color: #3f51b5;
+  border-radius: 5px;
+}
+
+.page-info {
+  text-align: center;
+  margin-top: 5px;
+}
+
+
+
+.nav-tabs .nav-link {
+  // color: #495057;
+  font-size: 0.21rem;
+  font-weight: bold;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+  margin-right: 5px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-tabs .nav-link.active {
+  color: #fff;
+  background-color: #007bff !important;
+  border-color: #007bff !important;
+}
+
+.nav-tabs .nav-link:hover {
+  background-color: #0056b3;
+  color: #fff;
+}
+
+
+.auth-page {
+  .auth-side-wrapper {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center;
+    /* Center the image */
+    background-repeat: no-repeat;
+    /* Prevent the image from repeating */
+  }
+}
+
+.personal {
+  height: 22.5rem;
+  width: 76.875rem;
+  background-color: brown;
+  color: white;
+  /* margin-left:3.123rem; */
+  margin-top: 0.625rem;
+}
+
+.box {
+  height: autorem;
+  width: 76.875rem;
+  /* margin-left:3.125rem; */
+  border-style: outset;
+  margin-top: 0rem;
+
+}
+
+h4 {
+  // margin-left:31.25rem;
+  padding: 0.625rem;
+}
+
+.field {
+  display: inline-flex;
+  margin-left: 12.5rem;
+  margin-top: 1rem;
+  /*1px;*/
+  width: 50rem;
+  ;
+  height: 5rem;
+}
+
+label {
+  font-weight: bold;
+  color: brown;
+  text-align: start !important;
+  // width:10rem;
+}
+
+.details {
+  width: 21.875rem;
+  margin-left: 2.5rem;
+
+}
+
+input {
+  border-style: outset;
+  box-shadow: 0px 0px 4px 3px rgba(0, 0, 0, 0.2);
+}
+
+select {
+  border-style: outset;
+  box-shadow: 0px 0px 4px 3px rgba(0, 0, 0, 0.2);
+}
+
+.btt {
+  width: 21rem;
+  margin-top: 3.25rem;
+  margin-left: 27.5rem;
+  margin-bottom: 1rem;
+}
+
+.dashboardButton {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+  color: #000;
+  font-weight: 600;
+  margin-top: 0rem;
+  // box-shadow: 0px 0px 4px 3px rgba(0, 0, 0, 0.2);
+  margin-left: 0.5rem;
+  border: none;
+}
+
+/* Fix: Apply style when the button is active */
+.dashboardButton.active {
+  background-color: #fd6c04 !important;
+  color: black !important;
+}
+
+// button{
+//     background-color: #fd6c04!important;
+//     color:white;
+//     margin-top: 0rem;
+//     box-shadow: 0px 0px 4px 3px rgba(0, 0, 0, 0.2);
+//     margin-left: 0.5rem;
+// }
+// button:active
+// {
+//     background-color: brown!important;
+//     color:white;
+// }
+// button:hover
+// {
+//     background-color: brown!important;
+//     color:white;
+// }
+.login {
+  height: 2rem;
+  width: 72rem;
+  background-color: brown;
+  color: white;
+  margin-left: 1.5rem;
+  margin-top: 1rem;
+  padding-bottom: 0.1rem;
+}
+
+.login>h4 {
+  // margin-left:28rem;
+  padding: auto;
+}
+
+.Credential {
+  margin-left: 17rem;
+  display: inline-flex;
+  width: 50rem;
+  padding: 0.5rem;
+
+}
+
+.Credential input {
+  margin-left: 8rem;
+  width: 50rem;
+
+
+}
+
+.Credential>select {
+  margin-left: 8rem;
+
+}
+
+.Credential label {
+  font-weight: bold;
+  color: brown;
+  width: 15rem;
+}
+
+
+.user {
+  margin-top: 1rem;
+}
+
+
+form {
+  display: flex;
+  flex-direction: column;
+  // width: 400px;
+  margin: 0 auto;
+}
+
+//   label {
+//     font-weight: bold;
+//     margin-top: 10px;
+//     margin-bottom: 20px;
+//   }
+
+input {
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+// button {
+//   padding: 10px;
+//   background-color: #28a745;
+//   color: white;
+//   border: none;
+//   border-radius: 4px;
+//   cursor: pointer;
+// }
+
+// button:disabled {
+//   background-color: #cccccc;
+// }
+
+.error {
+  color: red;
+  font-size: 12px;
+}
+
+
+
+// .transparent-table {
+//   background: transparent !important;
+// }
+
+// .transparent-table th,
+// .transparent-table td {
+//   background: transparent !important;
+//   border: none !important; /* Removes cell borders */
+//   color: black; /* Optional: Adjust text color for better visibility */
+// }
+
+// .transparent-table button {
+//   background-color: rgba(0, 0, 0, 0.7) !important; /* Dark transparent buttons */
+//   color: white !important;
+//   border: none;
+// }
+
+// .transparent-table button:disabled {
+//   background-color: rgba(0, 0, 0, 0.3) !important; /* Lighter disabled button */
+// }
+
+.dropdown-menu {
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 0.95rem;
+}
+
+.custom-tall-modal {
+  height: 90vh;
+  /* or any % of viewport height you need */
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-tall-modal .modal-content {
+  flex-grow: 1;
+  height: 100%;
+}
+
+.custom-tall-modal .modal-body {
+  flex-grow: 1;
+  overflow: hidden;
+  /* ensures no scrollbar */
+}
+
+
+/* Custom size for modal (not using Bootstrap modal-xl or scrollable) */
+.custom-modal-size {
+  max-width: 900px;
+  width: 95%;
+  margin: 1.75rem auto;
+}
+
+/* Optional: cap modal height on very tall screens */
+@media (min-height: 1000px) {
+  .custom-modal-size {
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+  }
+}
+
+/* Optional: full-width buttons and form spacing inside modal */
+.modal-content {
+  padding: 1.5rem;
+}
+
+.modal-body {
+  padding-top: 0.5rem;
+}
+
+.dropdown-toggle::after {
+  border-top: 0.3em solid;
+  border-right: 0.3em solid transparent;
+  border-bottom: 0;
+  border-left: 0.3em solid transparent;
+  margin-left: 0.5em;
+  vertical-align: middle;
+}
+
+.dropdown-menu {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}

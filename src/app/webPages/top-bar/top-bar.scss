@@ -1,0 +1,105 @@
+header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  position: relative; // Ensures the absolute search bar stays within header bounds
+}
+
+header .navbar-brand {
+  padding: 0;
+}
+
+.navbar .navbar-brand img {
+  width: 200px;
+  height: auto; // Maintain aspect ratio
+}
+
+.navbar-nav .nav-item .nav-link {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0 20px;
+  border-left: 1px solid;
+  line-height: 13px;
+  cursor: pointer; // Added for the search toggle link
+}
+
+.navbar-nav .nav-item:not(:last-child) .nav-link {
+  margin-right: 20px;
+  border-left: 0;
+}
+
+.srch-icon img { // Changed from svg to img to match your HTML <img> tag
+  margin-right: 5px;
+  width: 18px; 
+}
+
+/* --- Search CSS Start --- */
+.search {
+  // Logic for toggling is handled by [class.d-none] in HTML
+  form {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    background: #fff;
+    padding: 14px;
+    z-index: 10; // Increased z-index to ensure it covers the nav
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  input.search-field {
+    width: 96%;
+    border: 0;
+    background: transparent;
+    font-size: 30px;
+    padding: 5px;
+    line-height: normal;
+    font-weight: 700;
+
+    &:focus-visible {
+      outline: 0;
+    }
+    
+    &::before {
+      content: "";
+    }
+  }
+
+  .search-submit {
+    cursor: pointer;
+    margin-left: auto; // Better than float:right in a flex container
+    background: transparent;
+    border: 0;
+
+    img {
+      width: 15px;
+    }
+  }
+}
+
+/* --- Responsive Breakpoints --- */
+@media all and (max-width: 1180px) {
+  .navbar-nav .nav-item .nav-link {
+    font-size: 14px;
+    padding: 0 10px; // Slightly reduced padding for tighter screens
+  }
+}
+
+@media (max-width: 992px) {
+  .navbar-nav .srch-icon {
+    display: none; // Hides search on mobile as per your original logic
+  }
+
+  .navbar-nav .nav-item:not(:last-child) .nav-link {
+    margin-right: 0;
+    padding: 15px;
+    border-bottom: 1px solid #efefef;
+    border-left: 0;
+  }
+  
+  .navbar-collapse {
+    background: #fff;
+    padding-bottom: 10px;
+  }
+}

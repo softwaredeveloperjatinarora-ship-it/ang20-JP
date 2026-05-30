@@ -1,0 +1,293 @@
+<div class="journal-page-custom-nav">
+  <nav>
+    <!-- Mobile Navigation Toggle -->
+    <label for="drop" class="toggle">
+      <div 
+        class="mobile-nav-icon nav-toggle" 
+        role="button"
+        tabindex="0"
+        aria-label="Toggle navigation menu">
+        <div class="bar1"></div>
+        <div class="bar2"></div>
+        <div class="bar3"></div>
+      </div>
+    </label>
+
+    <!-- Mobile Menu Checkbox -->
+    <input type="checkbox" id="drop" />
+
+    <!-- Main Menu -->
+    <ul class="menu">
+      <!-- Published Volumes -->
+      @if (journalIssues.length > 0) {
+        <li class="nextdrop">
+          <a 
+            (click)="visitUrl(bookId, name, 'GetIssues')"
+            class="dropa"
+            role="button"
+            tabindex="0">
+            Published Volume(s)
+            <span class="position-relative">
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                {{ getIssuesCount() }}
+                <span class="visually-hidden">unread issues</span>
+              </span>
+            </span>
+          </a>
+        </li>
+      }
+
+      <!-- About -->
+      <li>
+        <a 
+          (click)="visitUrl(bookId, name, 'About')"
+          role="button"
+          tabindex="0">
+          About
+        </a>
+      </li>
+
+      <!-- Editorial Board -->
+      <li>
+        <a 
+          (click)="visitUrl(bookId, name, 'EditorialBoard')"
+          role="button"
+          tabindex="0">
+          Editorial Board
+        </a>
+      </li>
+
+      <!-- Author Guidelines -->
+      <li class="nextdrop">
+        <label for="drop-1" class="toggle">Author Guidelines</label>
+        <a class="dropa" role="button" tabindex="0">
+          Author Guidelines
+          <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            width="16" 
+            height="16" 
+            fill="currentColor" 
+            class="bi bi-caret-down-fill" 
+            viewBox="0 0 16 16"
+            aria-hidden="true">
+            <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" />
+          </svg>
+        </a>
+        <input type="checkbox" id="drop-1" />
+        <ul>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'AuthorGuidelines/ManuScriptPrepare')"
+              role="button"
+              tabindex="0">
+              Manuscript Preparation
+            </a>
+          </li>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'AuthorGuidelines/ManuScriptWorkFlow')"
+              role="button"
+              tabindex="0">
+              Manuscript Workflow
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- Policies -->
+      <li class="nextdrop">
+        <label for="drop-2" class="toggle">Policies</label>
+        <a class="dropa" role="button" tabindex="0">
+          Policies
+          <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            width="16" 
+            height="16" 
+            fill="currentColor" 
+            class="bi bi-caret-down-fill" 
+            viewBox="0 0 16 16"
+            aria-hidden="true">
+            <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" />
+          </svg>
+        </a>
+        <input type="checkbox" id="drop-2" />
+        <ul>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'Policies/EditorialPolicy')"
+              role="button"
+              tabindex="0">
+              Editorial Policy
+            </a>
+          </li>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'Policies/PeerReviewPolicy')"
+              role="button"
+              tabindex="0">
+              Peer Review Policy
+            </a>
+          </li>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'Policies/OpenAccessPolicy')"
+              role="button"
+              tabindex="0">
+              Open Access Policy
+            </a>
+          </li>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'Policies/PlagiarismPolicy')"
+              role="button"
+              tabindex="0">
+              Plagiarism Policy
+            </a>
+          </li>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'Policies/ComplaintPolicy')"
+              role="button"
+              tabindex="0">
+              Complaint Policy
+            </a>
+          </li>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'Policies/CrossMarkPolicy')"
+              role="button"
+              tabindex="0">
+              Cross Mark Policy
+            </a>
+          </li>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'Policies/ConflictInterestPolicy')"
+              role="button"
+              tabindex="0">
+              Conflict Of Interest Policy
+            </a>
+          </li>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'Policies/CopyrightPolicy')"
+              role="button"
+              tabindex="0">
+              Copyright And Licensing Policy
+            </a>
+          </li>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'Policies/CorrectionsRetractionPolicy')"
+              role="button"
+              tabindex="0">
+              Corrections Retraction Withdrawal Authorship Policy
+            </a>
+          </li>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'Policies/DigitalandSelfPolicy')"
+              role="button"
+              tabindex="0">
+              Digital And Self Archiving Policy
+            </a>
+          </li>
+          <li>
+            <a 
+              (click)="visitUrl(bookId, name, 'Policies/PublicationChargePolicy')"
+              role="button"
+              tabindex="0">
+              Publication Charge/Waiver Policy
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- Manuscript Section (Only for logged-in users) -->
+      @if (loginStatus) {
+        <li class="nextdrop">
+          <label for="drop-3" class="toggle">Manuscript</label>
+          <a class="dropa" role="button" tabindex="0">
+            Manuscript
+            <svg 
+              xmlns="http://www.w3.org/2000/svg" 
+              width="16" 
+              height="16" 
+              fill="currentColor" 
+              class="bi bi-caret-down-fill" 
+              viewBox="0 0 16 16"
+              aria-hidden="true">
+              <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" />
+            </svg>
+          </a>
+          <input type="checkbox" id="drop-3" />
+          <ul>
+            <li>
+              <a 
+                (click)="visitUrl(bookId, name, 'SubmitManuScript')"
+                role="button"
+                tabindex="0">
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <a 
+                (click)="visitUrl(bookId, name, 'MyManuScript')"
+                role="button"
+                tabindex="0">
+                My Requests
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Account Settings Section (Only for logged-in users) -->
+        <li class="nextdrop">
+          <label for="drop-4" class="toggle">Account Settings</label>
+          <a class="dropa" role="button" tabindex="0">
+            Account Settings
+            <svg 
+              xmlns="http://www.w3.org/2000/svg" 
+              width="16" 
+              height="16" 
+              fill="currentColor" 
+              class="bi bi-caret-down-fill" 
+              viewBox="0 0 16 16"
+              aria-hidden="true">
+              <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" />
+            </svg>
+          </a>
+          <input type="checkbox" id="drop-4" />
+          <ul>
+            <li>
+              <a 
+                (click)="visitUrl(bookId, name, 'RecoverPasswordReset')"
+                role="button"
+                tabindex="0">
+                Change Password
+              </a>
+            </li>
+            <li>
+              <a 
+                (click)="logout()"
+                role="button"
+                tabindex="0">
+                Logout
+              </a>
+            </li>
+          </ul>
+        </li>
+      } @else {
+        <!-- Login Link (Only shown when not logged in) -->
+        <li>
+          <a 
+            (click)="visitUrl(bookId, name, 'ExternalLogin')"
+            role="button"
+            tabindex="0">
+            Login
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</div>

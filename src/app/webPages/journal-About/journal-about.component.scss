@@ -1,0 +1,100 @@
+// .blockHeight{
+//     height: 80rem;
+//   }
+
+//   .EditorColor1{
+//     font-weight: 500;
+//     color: #F58220 !important;
+//   }
+//   .EditorColor2{
+//     font-weight: 500;
+//     color: rgb(47, 141, 70) !important;
+//   }
+  
+
+  // Layout Constraints
+.blockHeight {
+  height: 80rem;
+}
+
+// Color Palette Variables for consistent theming
+:host {
+  --editor-primary: #F58220;
+  --editor-secondary: rgb(47, 141, 70);
+  --text-muted: #6c757d;
+}
+
+// Editor Color Classes
+.EditorColor1 {
+  font-weight: 500;
+  color: var(--editor-primary) !important;
+}
+
+.EditorColor2 {
+  font-weight: 500;
+  color: var(--editor-secondary) !important;
+}
+
+// Legacy color classes used in the HTML template
+.EditorColor11 {
+  font-weight: 500;
+  color: inherit; // Defaults to parent text color as per original UI
+}
+
+.EditorColor12 {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+// Component Specific Styles
+.about-journal {
+  img {
+    max-width: 100%;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  h2 {
+    margin-bottom: 1.5rem;
+    color: #333;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+    
+    li {
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
+.journal-details {
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+}
+
+.accordionColor {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+// Specific Button Styling for LPU Branding
+.bg-color-lpu {
+  background-color: #F58220; // Standard branding color
+  color: #fff;
+  padding: 10px 30px;
+  border-radius: 5px;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+
+  &:hover {
+    opacity: 0.9;
+    color: #fff;
+  }
+}

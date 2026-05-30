@@ -1,0 +1,17 @@
+<app-top-bar />
+ <app-journalcarousel/>
+
+@if (loadingIndicator()) {
+  <div class="fullscreen-loader">
+    @if (isLoading()) {
+      <div class="custom-spinner-overlay">
+        <div class="custom-spinner-content text-center">
+          <img src="assets/images/spinner.gif" alt="Loading..." />
+        </div>
+      </div>
+    }
+  </div>
+}
+
+
+ 

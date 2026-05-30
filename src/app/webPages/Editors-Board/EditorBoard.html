@@ -1,0 +1,174 @@
+<app-top-bar />
+<app-journal-inner-menu/>
+<!-- <app-journalmenubar /> -->
+<!-- <app-journal-inner-menu /> -->
+
+
+<section>
+    @if (!isLoading()) {
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 mb-3">
+                <div class="main-heading">
+                    <h1>{{ name() }}</h1>
+                </div>
+                <div class="sub-heading">
+                    <h3>Editorial Board</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion accordion-flush editorial-accordian" id="accordionFlushExample">
+            
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingOne">
+                    <button class="accordion-button accordionColor" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseOne" aria-expanded="true" aria-controls="flush-collapseOne">
+                        Editor in Chief
+                    </button>
+                </h2>
+                <div id="flush-collapseOne" class="accordion-collapse collapse show" aria-labelledby="flush-headingOne"
+                    data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body accordionColor">
+                        <div class="row">
+                            @for (CEditor of EditorInChief(); track CEditor.id) {
+                            <div class="col-md-6">
+                                <div class="sect-president">
+                                    <h3>{{ CEditor.editorName }}</h3>
+                                    <h4>{{ CEditor.designation }}</h4>
+                                    <p>{{ CEditor.editorAddress }}</p>
+                                    <p><strong>Email: &nbsp;&nbsp;&nbsp;&nbsp;</strong> <a>{{ CEditor.email }}</a></p>
+                                </div>
+                            </div>
+                            } @empty {
+                            <p class="fs-4 text-danger text-center">No Record Found!</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingTwo">
+                    <button class="accordion-button accordionColor collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                        Managing Editor
+                    </button>
+                </h2>
+                <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo"
+                    data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body accordionColor">
+                        <div class="row">
+                            @for (MEditor of ManagingEditor(); track MEditor.id) {
+                            <div class="col-md-6">
+                                <div class="sect-president">
+                                    <h3>{{ MEditor.editorName }}</h3>
+                                    <h4>{{ MEditor.designation }}</h4>
+                                    <p>{{ MEditor.editorAddress }}</p>
+                                    <p><strong>Email: &nbsp;&nbsp;&nbsp;&nbsp;</strong> <a>{{ MEditor.email }}</a></p>
+                                </div>
+                            </div>
+                            } @empty {
+                            <p class="fs-2 text-danger text-center">No Record Found!</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingThree">
+                    <button class="accordion-button accordionColor collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+                        Associate Editors
+                    </button>
+                </h2>
+                <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree"
+                    data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body accordionColor">
+                        <div class="row">
+                            @for (AEditor of AssociateEditor(); track AEditor.id) {
+                            <div class="col-md-6">
+                                <div class="sect-president">
+                                    <h3>{{ AEditor.editorName }}</h3>
+                                    <h4>{{ AEditor.designation }}</h4>
+                                    <p [innerHTML]="AEditor.editorAddress"></p>
+                                    <p><strong>Email: &nbsp;&nbsp;&nbsp;&nbsp;</strong> <a>{{ AEditor.email }}</a></p>
+                                </div>
+                            </div>
+                            } @empty {
+                            <p class="fs-4 text-danger text-center">No Record Found!</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingFour">
+                    <button class="accordion-button accordionColor collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
+                        Editorial board members <span class="small-heading">National</span>
+                    </button>
+                </h2>
+                <div id="flush-collapseFour" class="accordion-collapse collapse" aria-labelledby="flush-headingFour"
+                    data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body accordionColor">
+                        <div class="row">
+                            @for (national of EditorialboardmembersNational(); track national.id) {
+                            <div class="col-md-6">
+                                <div class="sect-president">
+                                    <h3>{{ national.editorName }}</h3>
+                                    <h4>{{ national.editorDesignation }}</h4>
+                                    <p [innerHTML]="national.editorAddress"></p>
+                                    <p><strong>Email: &nbsp;&nbsp;&nbsp;&nbsp;</strong> <a>{{ national.email }}</a></p>
+                                </div>
+                            </div>
+                            } @empty {
+                            <p class="fs-4 text-danger text-center">No Record Found!</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingFive">
+                    <button class="accordion-button accordionColor collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseFive" aria-expanded="false" aria-controls="flush-collapseFive">
+                        Editorial board members <span class="small-heading">International</span>
+                    </button>
+                </h2>
+                <div id="flush-collapseFive" class="accordion-collapse collapse" aria-labelledby="flush-headingFive"
+                    data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body accordionColor">
+                        <div class="row">
+                            @for (International of EditorialboardmembersInterNational(); track International.id) {
+                            <div class="col-md-6">
+                                <div class="sect-president">
+                                    <h3>{{ International.editorName }}</h3>
+                                    <h4>{{ International.editorDesignation }}</h4>
+                                    <p [innerHTML]="International.editorAddress"></p>
+                                    <p><strong>Email: &nbsp;&nbsp;&nbsp;&nbsp;</strong> <a>{{ International.email }}</a></p>
+                                </div>
+                            </div>
+                            } @empty {
+                            <p class="fs-4 text-danger text-center">No Record Found!</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    } @else {
+    <div id="ServerError">
+        <div class="col-sm-12 mt-5 mb-5" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+            <div class="d-flex justify-content-center align-item-center mt-5">
+                <span class="text-danger fs-3">Loading Data .. </span><br />
+                <div class="spinner-grow text-danger text-center mb-5" style="width: 14rem; height: 14rem;" role="status"></div>
+            </div>
+        </div>
+    </div>
+    }
+</section>

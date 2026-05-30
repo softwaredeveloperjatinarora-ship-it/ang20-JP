@@ -1,0 +1,77 @@
+<app-top-bar />
+<app-journal-inner-menu />
+<!-- <app-journalmenubar /> -->
+<!-- <app-journal-inner-menu /> -->
+
+<section>
+  @if (bookData()?.journalTitle?.length > 0) {
+  <div class="container about-journal">
+    <div class="row">
+      <div class="col-lg-4 col-md-6">
+        @if (!imageLoadError()) {
+        <img [src]="bookData()?.imageUrl" [alt]="bookData()?.journalTitle" [title]="bookData()?.journalTitle"
+          width="auto" height="auto" (error)="imageLoadError.set(true)" />
+        } @else {
+        <div class="fs-3 text-danger mt-5">Error in Loading Image</div>
+        }
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <h2>{{ bookData()?.journalTitle }}</h2>
+        <ul style="font-weight: 500;">
+          <li>Volume: <span class="EditorColor11">{{ bookData()?.volume ?? 'NA' }}</span></li>
+          <li>Year: <span class="EditorColor11">{{ bookData()?.publishDate ? (bookData()?.publishDate | date:'yyyy') :
+              'NA' }}</span></li>
+
+          @if (EditorInChief().length > 0) {
+          <li>
+            <span>EditorInChief:
+              @for (editor of EditorInChief(); track editor.id; let i = $index) {
+              <span class="EditorColor11">
+                {{ editor.editorName }}{{ i < EditorInChief().length - 1 ? ', ' : '' }} </span>
+                  }
+              </span>
+          </li>
+          }
+        </ul>
+        <p>{{ bookData()?.subTitle }}</p>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="journal-details">
+          <ul>
+            @for (detail of detailsArray(); track detail.key) {
+            @if (detail.key !== 'Scope') {
+            <li style="text-align: justify; margin-bottom: 1.7rem;">
+              <span class="me-1">{{ detail.key }}:</span>
+              <span class="ms-3 text-end">{{ detail.value }}</span>
+            </li>
+            }
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12 text-center pt-5">
+        <h1 class="mb-4">Submit your Manuscript in the Journal</h1>
+        <a class="popular-genre-btn bg-color-lpu" (click)="VisitUrl(BookId(), name(), 'SubmitManuScript')">Upload</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-4 accordionColor">
+    <app-journal-details-tab [items]="bookData()" />
+  </div>
+  } @else {
+  <div class="container accordionColor">
+    <div class="row blockHeight">
+      <div class="text-center">
+        <span class="text-danger fs-3">Loading </span><br />
+        <div class="spinner-grow text-danger text-center" style="width: 14rem; height: 14rem;" role="status"></div>
+      </div>
+    </div>
+  </div>
+  }
+</section>

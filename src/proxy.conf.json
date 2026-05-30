@@ -1,0 +1,15 @@
+{
+  "/api/*": {
+    "target": "https://projectsapi.lpu.in",
+    "secure": true,
+    "logLevel": "debug",
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api": ""
+    }
+  }
+}
+
+
+
+ 

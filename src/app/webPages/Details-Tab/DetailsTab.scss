@@ -1,0 +1,57 @@
+// :host {
+//     display: block;
+// }
+
+// .slimScrollBar {
+//     width: 8px !important;
+//     right: 2px !important;
+// }
+
+// .accordionColor {
+//     background-color: #FDFFF7 !important;
+// }
+
+// /* Ensure desktop tabs and mobile accordions work together */
+// @media (min-width: 992px) {
+//     .tab-pane.collapse {
+//         display: none;
+//         &.active {
+//             display: block;
+//         }
+//     }
+// }
+
+
+// .slimScrollBar {
+//     width: 8px !important;
+//     right: 2px !important
+// }
+ 
+
+.accordionColor {
+  background-color: #FDFFF7 !important;
+}
+
+// Custom modern CSS scrollbar wrapper replacing old legacy jQuery plugin
+.custom-scrollbar {
+  max-height: 340px; 
+  overflow-y: auto; 
+  padding-right: 10px;
+
+  // Modern Cross-Browser Scrollbar Customization
+  scrollbar-width: thin;
+  scrollbar-color: #E77000 transparent;
+
+  &::-webkit-scrollbar {
+    width: 2px; /* Emulating legacy size rule */
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #E77000;
+    border-radius: 4px;
+  }
+}

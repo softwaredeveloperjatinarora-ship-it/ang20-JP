@@ -1,0 +1,1063 @@
+<app-journalmenubar></app-journalmenubar>
+<app-journal-inner-menu></app-journal-inner-menu>
+
+@if (IsUploading) {
+  <div class="text-center">
+    <span class="text-danger fs-3">Loading</span><br />
+    <div class="spinner-grow text-dark text-center" style="width: 6rem; height: 6rem;" role="status"></div>
+  </div>
+} @else {
+  <div class="row" id="ActionPage">
+
+    @if (!isLoginFailed) {
+      <!-- ───────────────── Journal Header ───────────────── -->
+      <div class="row d-flex justify-content-center mt-2">
+        <div class="main-heading text-center mt-5">
+          <h1>{{ JournalTitle }}</h1>
+        </div>
+      </div>
+
+      <div class="row mt-2 mb-4 d-flex justify-content-center p-5">
+        <div class="card">
+          <div class="card-body">
+            <div class="row d-flex justify-content-around">
+              <label class="col-12 col-sm-6 col-lg-3">User Name</label>
+              <label class="col-12 col-sm-6 col-lg-3 text-dark">{{ candidateName }}</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───────────────── Dashboard Tab Navigation ───────────────── -->
+      <nav>
+        <div class="nav nav-tabs mt-4 d-flex justify-content-center" id="nav-tab" role="tablist">
+          @for (action of UserRolesArray; track action.id; let i = $index) {
+            <button
+              class="dashboardButton me-5"
+              [class.active]="selectedDashboard === action.id"
+              (click)="selectDashboard(action.id)"
+              type="button">
+              {{ action.label }} Dashboard
+            </button>
+          }
+        </div>
+      </nav>
+
+      <div class="tab-content mt-4 blockHeight" id="nav-tabContent">
+        @for (action of UserRolesArray; track action.id; let i = $index) {
+          <div
+            class="tab-pane fade"
+            [class.show]="selectedDashboard === action.id"
+            [class.active]="selectedDashboard === action.id"
+            id="{{ action.id }}"
+            role="tabpanel">
+
+            <!-- ═══════════════════════════════════════════════════════
+                 AUTHOR / SUBMIT MANUSCRIPT DASHBOARD
+            ═══════════════════════════════════════════════════════ -->
+            @if (action.label === 'Author/ Submit Manuscript') {
+              <div>
+                <div class="row d-flex p-3 align-items-center justify-content-center">
+                  <div class="col-md-12 grid-margin stretch-card">
+                    <div class="text-center">
+                      <h2 class="text-center text-danger mb-2">{{ action.label }} Dashboard</h2>
+                    </div>
+
+                    <div class="container">
+                      <div class="row mb-3">
+                        <h4 class="mb-4 mt-4 text-start">Submit Manuscript Form</h4>
+                      </div>
+
+                      <!-- Hidden volume/year row -->
+                      <div class="row mb-2 d-none">
+                        <div class="col-md-2"><label class="form-label">Volume:</label></div>
+                        <div class="col-md-4 text-start">
+                          <span class="text-dark">{{ bookData?.volume == null ? 'NA' : bookData.volume }}</span>
+                        </div>
+                        <div class="col-md-2"><label class="form-label">Year:</label></div>
+                        <div class="col-md-4">
+                          <span class="text-dark">{{ bookData?.publishDate == null ? 'NA' : bookData.publishDate }}</span>
+                        </div>
+                      </div>
+
+                      <div class="row mb-4">
+                        <div class="col-md-2"><label class="form-label">Editor in Chief:</label></div>
+                        <div class="col-md-4 text-start">
+                          <span class="text-dark">{{ bookData?.editorName }}</span>
+                        </div>
+                      </div>
+
+                      <div class="row mb-4">
+                        <div class="col-md-2"><label for="journalId">Journal ID:</label></div>
+                        <div class="col-md-4"><span class="text-dark">{{ NewIdForJournal }}</span></div>
+                      </div>
+
+                      <div class="row mb-4">
+                        <div class="col-md-2"><label for="journalId">Editor Email:</label></div>
+                        <div class="col-md-4"><span class="text-dark">{{ AuthorEmailId }}</span></div>
+                      </div>
+
+                      <!-- Hidden journal title row -->
+                      <div class="row mb-4 d-none">
+                        <div class="col-md-2"><label for="journalTitle">Journal Title:</label></div>
+                        <div class="col-md-4 text-start"><span class="text-dark">{{ JournalTitle }}</span></div>
+                        <div class="col-md-2"><label for="JournalSubTitle">Journal SubTitle:</label></div>
+                        <div class="col-md-4"><span class="text-dark">{{ JournalSubTitle }}</span></div>
+                      </div>
+
+                      <!-- ── Submission Form ── -->
+                      <form [formGroup]="scriptUploadForm" (ngSubmit)="onSubmit()">
+
+                        <div class="row mb-4 mt-2">
+                          <div class="col-md-2 mt-3">
+                            <label for="ManuScriptTitle">Manuscript Title</label>
+                          </div>
+                          <div class="col-md-4">
+                            <input type="text" class="form-control" formControlName="ManuScriptTitle"
+                              placeholder="Provide Manuscript Title" />
+                            @if (submitted || scriptUploadForm.get('ManuScriptTitle')?.touched) {
+                              <div class="text-danger">
+                                @if (scriptUploadForm.get('ManuScriptTitle')?.errors?.['required']) {
+                                  <small>Manuscript Title is required.</small>
+                                }
+                              </div>
+                            }
+                          </div>
+                        </div>
+
+                        <div class="row mb-4">
+                          <div class="col-md-2">
+                            <label for="ManuScriptType">Manuscript Type:</label>
+                          </div>
+                          <div class="col-md-4">
+                            <select class="form-select" formControlName="ManuScriptType">
+                              <option value="Select" disabled selected>Select Manuscript Type</option>
+                              @for (dropDown of ManuScriptTypes; track dropDown.ManuScriptId) {
+                                <option [value]="dropDown.ManuScriptType">{{ dropDown.ManuScriptType }}</option>
+                              }
+                            </select>
+                            @if (submitted || scriptUploadForm.get('ManuScriptType')?.touched) {
+                              <div class="text-danger">
+                                @if (scriptUploadForm.get('ManuScriptType')?.errors?.['required']) {
+                                  <small>Manuscript Type is required.</small>
+                                }
+                              </div>
+                            }
+                          </div>
+                        </div>
+
+                        <div class="row mb-4">
+                          <div class="col-md-2">
+                            <label for="SubmissionType" class="form-label">Submission Type:</label>
+                          </div>
+                          <div class="col-md-4">
+                            <select class="form-select" formControlName="SubmissionType"
+                              (change)="onSubmissionTypeChange($event)">
+                              <option value="Select" disabled selected>Select Submission Type</option>
+                              @for (dropDown of SubmissionTypes; track dropDown.SubmissionTypeId) {
+                                <option [value]="dropDown.SubmissionType">{{ dropDown.SubmissionType }}</option>
+                              }
+                            </select>
+                            @if (submitted || scriptUploadForm.get('SubmissionType')?.touched) {
+                              <div class="text-danger">
+                                @if (scriptUploadForm.get('SubmissionType')?.errors?.['required']) {
+                                  <small>Submission Type is required.</small>
+                                }
+                              </div>
+                            }
+                          </div>
+                        </div>
+
+                        @if (submissionType === 'Manuscript') {
+                          <div class="row mb-3">
+                            <div class="col-md-2">
+                              <label for="SubItemType" class="form-label">Sub Item Type:</label>
+                            </div>
+                            <div class="col-md-4">
+                              <select class="form-select" formControlName="SubItemType">
+                                <option value="Select" disabled selected>Select Sub Item Type</option>
+                                @for (dropDown of SubItemType; track dropDown.SubmissionTypeId) {
+                                  <option [value]="dropDown.SubItemType">{{ dropDown.SubItemType }}</option>
+                                }
+                              </select>
+                            </div>
+                          </div>
+                        }
+
+                        <div class="row">
+                          <div class="col-md-2">
+                            <label for="file" class="form-label">Upload File:</label>
+                          </div>
+                          <div class="col-md-4">
+                            <input type="file" id="File" name="File" formControlName="file" class="form-control"
+                              (change)="onFileSelected($event)" accept="*.*" />
+                          </div>
+                          <div class="col-md-6 text-center text-danger">
+                            If file size &gt; 20 MB kindly send additional file to Editor In Chief
+                          </div>
+                        </div>
+
+                        <div class="row">
+                          <div class="col-md-12 text-center">
+                            <button type="submit" class="btn btn-primary"
+                              [disabled]="scriptUploadForm.invalid">Attach More Document</button>
+                          </div>
+                        </div>
+
+                      </form>
+                    </div>
+
+                    <!-- ── Cart Table ── -->
+                    <div class="container">
+                      @if (cartItems.length > 0) {
+                        <div class="mt-5">
+                          <h5>Manuscript Details for Submission</h5>
+                          <table class="table table-bordered table-hover">
+                            <thead>
+                              <tr>
+                                <th>Manuscript Title</th>
+                                <th>Script Type</th>
+                                <th>Submission Type</th>
+                                <th>SubItem</th>
+                                <th>File Added</th>
+                                <th>Action</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              @for (item of cartItems; track $index; let i = $index) {
+                                <tr>
+                                  <td>{{ item.ManuScriptTitle }}</td>
+                                  <td>{{ item.ManuScriptType }}</td>
+                                  <td>{{ item.SubmissionType }}</td>
+                                  <td>{{ (item.SubItemType === 'Select' || item.SubItemType === '') ? 'NA' : item.SubItemType }}</td>
+                                  <td>{{ getFileName(item.file) }}</td>
+                                  <td>
+                                    <div class="dropdown">
+                                      <button class="btn btn-secondary dropdown-toggle" type="button"
+                                        [id]="'dropdownMenuButton' + i" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Actions
+                                      </button>
+                                      <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#" (click)="removeFromCart(i)">Remove</a></li>
+                                      </ul>
+                                    </div>
+                                  </td>
+                                </tr>
+                              }
+                              <tr>
+                                <td colspan="6" class="text-center">
+                                  <button (click)="generateZip()">Generate ZIP</button>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td colspan="6" class="text-center">
+                                  <label for="noteMsg" class="form-label">
+                                    Note: Kindly click on Generate Zip Button to enable the Submit Manuscript Button
+                                  </label>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td colspan="6">
+                                  <button class="btn btn-dark" (click)="uploadFile()"
+                                    [disabled]="!generatedFile">Submit Manuscript</button>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      }
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            }
+
+            <!-- ═══════════════════════════════════════════════════════
+                 REVIEWER DASHBOARD
+            ═══════════════════════════════════════════════════════ -->
+            @if (action.label === 'Reviewer') {
+              <div>
+                <div class="row">
+                  <div class="text-center">
+                    <h2 class="text-center text-danger mb-5">{{ action.label }} Dashboard</h2>
+                  </div>
+
+                  <nav>
+                    <div class="nav nav-tabs d-flex justify-content-center" id="nav-tab" role="tablist">
+                      <button class="dashboardButton me-5 active" id="ManuscriptToReview-all-tab"
+                        data-bs-toggle="tab" data-bs-target="#ManuscriptToReview-all" type="button" role="tab"
+                        aria-controls="ManuscriptToReview-all" aria-selected="true">
+                        Manuscript To Review
+                      </button>
+                      <button class="dashboardButton ms-5" id="Reviewed-all-tab" data-bs-toggle="tab"
+                        data-bs-target="#Reviewed-all" type="button" role="tab" aria-controls="Reviewed-all"
+                        aria-selected="false">
+                        Reviewers Remarks
+                      </button>
+                    </div>
+                  </nav>
+
+                  <div class="tab-content mt-4" id="nav-tabContent">
+
+                    <!-- Manuscript To Review Tab -->
+                    <div class="tab-pane fade show active" id="ManuscriptToReview-all" role="tabpanel"
+                      aria-labelledby="ManuscriptToReview-all-tab">
+                      <div class="text-center">
+                        <h2 class="text-center text-danger mb-2">To Review Manuscript Details</h2>
+                      </div>
+                      <div class="col-md-12 stretch-card accordionColor tableHeight">
+                        <div class="card accordionColor">
+                          @if (ReviewerData?.length > 0) {
+                            <div class="card-body accordionColor">
+                              <div class="table-responsive">
+                                <table class="table table-hover">
+                                  <thead>
+                                    <tr>
+                                      <th>Sr.No</th>
+                                      @for (col of ReviewerdisplayedColumns; track col) {
+                                        <th>{{ ReviewercolumnHeaders[col] }}</th>
+                                      }
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    @for (row of paginatedReviewerData; track $index; let i = $index) {
+                                      <tr>
+                                        <td>{{ i + 1 }}</td>
+                                        @for (col of ReviewerdisplayedColumns; track col) {
+                                          <td>
+                                            @switch (col) {
+                                              @case ('fileUrl') {
+                                                <button class="btn btn-dark btn-sm" (click)="onSelectFileX(row[col])">
+                                                  <i class="bi bi-file-earmark-text"></i>
+                                                </button>
+                                              }
+                                              @case ('journalId') {
+                                                <button class="btn btn-danger btn-sm" (click)="onTakeAction2(row)"
+                                                  data-bs-toggle="modal" data-bs-target="#ReviewerModal">
+                                                  <i class="bi bi-exclamation-circle"></i>
+                                                </button>
+                                              }
+                                              @case ('manuScriptType') {
+                                                <span>{{ row[col]?.length > 0 ? row[col] : 'NA' }}</span>
+                                              }
+                                              @default {
+                                                <span>{{ row[col] }}</span>
+                                              }
+                                            }
+                                          </td>
+                                        }
+                                      </tr>
+                                    }
+                                  </tbody>
+                                </table>
+                              </div>
+
+                              <div class="pagination-controls">
+                                <button (click)="previousPageReviewer()" class="btn btn-dark btn-sm"
+                                  [disabled]="currentPageReviewer === 1">Previous</button>
+                                <span>Page {{ currentPageReviewer }} of {{ totalPagesReviewer }}</span>
+                                <button (click)="nextPageReviewer()" class="btn btn-dark btn-sm"
+                                  [disabled]="currentPageReviewer === totalPagesReviewer">Next</button>
+                              </div>
+                            </div>
+                          } @else {
+                            <div class="themeClr">
+                              <h1 class="fs-2 text-center vh-50 p-3 m-4">No Data Found</h1>
+                            </div>
+                          }
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Reviewers Remarks Tab -->
+                    <div class="tab-pane fade" id="Reviewed-all" role="tabpanel" aria-labelledby="Reviewed-all-tab">
+                      <div class="text-center">
+                        <h2 class="text-center text-danger mb-2">Reviewed Manuscript Details</h2>
+                      </div>
+                      <div class="container-fluid table-bordered table-responsive">
+                        <div class="row">
+                          <div class="d-flex justify-content-center mb-2">
+                            <div class="col-md-2">
+                              <input type="text" class="form-control" placeholder="Search Reviewer Remarks..."
+                                [(ngModel)]="searchText" (input)="applySearch()" />
+                            </div>
+                          </div>
+                          <div class="col-md-12 stretch-card">
+                            <div class="card accordionColor">
+                              @if (filteredReviewerRemarksData.length > 0) {
+                                <div class="card-body accordionColor">
+                                  <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                      <thead>
+                                        <tr>
+                                          @for (col of ReviewerRemarksdisplayedColumns; track col) {
+                                            <th>{{ displayedReviewerRemarksColumnHeaders[col] }}</th>
+                                          }
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        @for (row of paginatedReviewerRemarks; track $index) {
+                                          <tr>
+                                            @for (col of ReviewerRemarksdisplayedColumns; track col) {
+                                              <td>
+                                                @switch (col) {
+                                                  @case ('fileUrl') {
+                                                    <button class="btn btn-dark btn-sm"
+                                                      (click)="onSelectFileEditorX(row[col])">
+                                                      <i class="bi bi-file-earmark-text"></i>
+                                                    </button>
+                                                  }
+                                                  @case ('journalId') {
+                                                    <span class="col-md-6">
+                                                      @if (row.isActionable !== undefined) {
+                                                        @if (row.isActionable === null) {
+                                                          <div>
+                                                            <button class="btn btn-success btn-sm"
+                                                              (click)="ChangeApproveStatus(row)">
+                                                              <i class="bi bi-check-circle"></i>
+                                                            </button>
+                                                            <button class="btn btn-danger btn-sm"
+                                                              (click)="DisapproveStatus(row)">
+                                                              <i class="bi bi-x-circle"></i>
+                                                            </button>
+                                                          </div>
+                                                        } @else {
+                                                          <span class="text-danger">
+                                                            <i class="bi bi-x-circle"><br /></i>
+                                                          </span>
+                                                        }
+                                                      }
+                                                    </span>
+                                                  }
+                                                  @case ('isApproved') {
+                                                    <span [ngClass]="row[col] == '1' ? 'text-success' : 'text-danger'">
+                                                      {{ row[col] == '1' ? 'Approved' : 'Not Approved' }}
+                                                    </span>
+                                                  }
+                                                  @case ('newInformationRating') {
+                                                    <span>{{ row[col] !== null ? row[col] : 'N/A' }}</span>
+                                                  }
+                                                  @case ('approvalStatus') {
+                                                    <span [ngClass]="{
+                                                      'text-warning': row.isActionable == null,
+                                                      'text-success': row.isActionable == 1,
+                                                      'text-danger': row.isActionable == 0
+                                                    }">
+                                                      {{ row.isActionable == null ? 'Pending' : row.isActionable == 1 ? 'Approved' : 'Rejected' }}
+                                                    </span>
+                                                  }
+                                                  @default {
+                                                    <span>{{ row[col] }}</span>
+                                                  }
+                                                }
+                                              </td>
+                                            }
+                                          </tr>
+                                        }
+                                      </tbody>
+                                    </table>
+                                  </div>
+
+                                  <div class="pagination-controls">
+                                    <button (click)="previousPageReviewerRemarks()"
+                                      [disabled]="currentPageReviewerRemarks === 1">Previous</button>
+                                    <span>Page {{ currentPageReviewerRemarks }} of {{ totalPagesReviewerRemarks }}</span>
+                                    <button (click)="nextPageReviewerRemarks()"
+                                      [disabled]="currentPageReviewerRemarks >= totalPagesReviewerRemarks">Next</button>
+                                  </div>
+                                </div>
+                              } @else {
+                                <div class="themeClr">
+                                  <h1 class="fs-2 text-center vh-50 p-3 m-4 themeClr">No Data Found</h1>
+                                </div>
+                              }
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            }
+
+            <!-- ═══════════════════════════════════════════════════════
+                 EDITOR DASHBOARD
+            ═══════════════════════════════════════════════════════ -->
+            @if (action.label === 'Editor') {
+              <div>
+                <div class="text-center">
+                  <h2 class="text-center text-danger mb-5">{{ action.label }} Dashboard</h2>
+                </div>
+
+                <nav>
+                  <div class="nav nav-tabs d-flex justify-content-center" id="nav-tab" role="tablist">
+                    <button class="dashboardButton me-5 active" id="Manuscript-all-tab" data-bs-toggle="tab"
+                      data-bs-target="#Manuscript-all" type="button" role="tab" aria-controls="Manuscript-all"
+                      aria-selected="true">
+                      Manuscript Submitted
+                    </button>
+                    <button class="dashboardButton ms-5" id="Reviewers-all-tab" data-bs-toggle="tab"
+                      data-bs-target="#Reviewers-tab" type="button" role="tab" aria-controls="Reviewers-tab"
+                      aria-selected="false">
+                      Reviewers Remarks
+                    </button>
+                  </div>
+                </nav>
+
+                <div class="tab-content mt-4" id="nav-tabContent">
+
+                  <!-- Manuscript Submitted Tab -->
+                  <div class="tab-pane fade show active" id="Manuscript-all" role="tabpanel"
+                    aria-labelledby="Manuscript-all-tab">
+                    <div class="text-center">
+                      <h2 class="text-center text-danger mb-2">Manuscript Details</h2>
+                    </div>
+                    <div class="container-fluid mb-5 p-4">
+                      @if (EditorData.length > 0) {
+                        <div class="row">
+                          <div class="card shadow-sm">
+                            <div class="card-body p-0">
+                              <div class="table-responsive">
+                                <table class="table table-bordered table-striped align-middle">
+                                  <thead class="table-light">
+                                    <tr>
+                                      @for (col of editorTableColumns; track col.key) {
+                                        <th [ngClass]="col.cssClass">{{ col.header }}</th>
+                                      }
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    @for (row of paginatedEditorData; track row.id) {
+                                      <tr>
+                                        @for (col of editorTableColumns; track col.key) {
+                                          <td [ngClass]="col.cssClass">
+                                            @let assignmentInfo = getAssignmentInfo(row);
+                                            @switch (col.type) {
+                                              @case ('data') {
+                                                <span>{{ row[col.key] }}</span>
+                                              }
+                                              @case ('file') {
+                                                <button class="btn btn-dark btn-sm"
+                                                  (click)="onSelectFileEditorX(row[col.key])">
+                                                  <i class="bi bi-file-earmark-text"></i> File
+                                                </button>
+                                              }
+                                              @case ('reviewerList') {
+                                                @if (assignmentInfo.assigned) {
+                                                  <div>
+                                                    <span class="text-success fw-bold small d-block mb-1">
+                                                      Assigned ({{ assignmentInfo.displayList.length }})
+                                                    </span>
+                                                    <ul class="list-unstyled mb-0 small text-start">
+                                                      @for (reviewerEmail of assignmentInfo.displayList; track reviewerEmail) {
+                                                        <li class="text-muted text-wrap">{{ reviewerEmail }}</li>
+                                                      }
+                                                    </ul>
+                                                  </div>
+                                                } @else {
+                                                  <span class="text-danger fw-bold small">Pending</span>
+                                                }
+                                              }
+                                              @case ('action') {
+                                                <button class="btn btn-sm"
+                                                  [ngClass]="{'btn-success': assignmentInfo.assigned, 'btn-primary': !assignmentInfo.assigned}"
+                                                  (click)="onTakeActionChange(row)"
+                                                  data-bs-toggle="modal"
+                                                  data-bs-target="#assignReviewerModal">
+                                                  <i class="bi"
+                                                    [ngClass]="{'bi-pencil-square me-2': assignmentInfo.assigned, 'bi-exclamation-circle me-2': !assignmentInfo.assigned}"></i>
+                                                  {{ assignmentInfo.assigned ? 'Change' : 'Assign' }}
+                                                </button>
+                                              }
+                                            }
+                                          </td>
+                                        }
+                                      </tr>
+                                    }
+                                  </tbody>
+                                </table>
+                              </div>
+
+                              <!-- Pagination controls -->
+                              <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center mt-3 p-3">
+                                <div class="d-flex align-items-center mb-3 mb-sm-0">
+                                  <label for="pageSizeSelect" class="form-label me-2 mb-0 small">Items per page:</label>
+                                  <select id="pageSizeSelect" class="form-select form-select-sm"
+                                    [ngModel]="pageSizeEditor" (ngModelChange)="onPageSizeChange($event)"
+                                    style="width: 75px;">
+                                    @for (size of pageSizeOptions; track size) {
+                                      <option [value]="size">{{ size }}</option>
+                                    }
+                                  </select>
+                                </div>
+                                <div class="pagination-controls text-center d-flex align-items-center">
+                                  <button class="btn btn-sm btn-outline-secondary me-2" (click)="previousPageEditor()"
+                                    [disabled]="currentPageEditor === 1">Previous</button>
+                                  <span class="mx-2 small text-nowrap">
+                                    Page {{ currentPageEditor }} of {{ totalPagesEditor }}
+                                  </span>
+                                  <button class="btn btn-sm btn-outline-secondary" (click)="nextPageEditor()"
+                                    [disabled]="currentPageEditor === totalPagesEditor">Next</button>
+                                </div>
+                              </div>
+
+                            </div>
+                          </div>
+                        </div>
+                      } @else {
+                        <div class="vh-50 d-flex align-items-center justify-content-center">
+                          <h1 class="fs-2 p-3 m-4 text-danger">No Manuscript Found</h1>
+                        </div>
+                      }
+                    </div>
+                  </div>
+
+                  <!-- Reviewers Remarks Tab (Editor view) -->
+                  <div class="tab-pane fade" id="Reviewers-tab" role="tabpanel"
+                    aria-labelledby="Reviewers-all-tab">
+                    <div class="text-center">
+                      <h2 class="text-center text-danger mb-2">All Reviews Remarks</h2>
+                    </div>
+                    <div class="container-fluid table-bordered table-responsive">
+                      <div class="row">
+                        <div class="col-md-12 stretch-card">
+                          <div class="card accordionColor">
+                            @if (ReviewerRemarksData.length > 0) {
+                              <div class="card-body accordionColor">
+                                <div class="table-responsive">
+                                  <table class="table table-bordered">
+                                    <thead>
+                                      <tr>
+                                        @for (col of ReviewerRemarksdisplayedColumns; track col) {
+                                          <th>{{ displayedReviewerRemarksColumnHeaders[col] }}</th>
+                                        }
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      @for (row of paginatedReviewerRemarks; track $index) {
+                                        <tr>
+                                          @for (col of ReviewerRemarksdisplayedColumns; track col) {
+                                            <td>
+                                              @switch (col) {
+                                                @case ('fileUrl') {
+                                                  <button class="btn btn-dark btn-sm"
+                                                    (click)="onSelectFileEditorX(row[col])">
+                                                    <i class="bi bi-file-earmark-text"></i>
+                                                  </button>
+                                                }
+                                                @case ('journalId') {
+                                                  <span class="col-md-6">
+                                                    @if (row.isActionable !== undefined) {
+                                                      @if (row.isActionable === null) {
+                                                        <div>
+                                                          <button class="btn btn-success btn-sm"
+                                                            (click)="ChangeApproveStatus(row)">
+                                                            <i class="bi bi-check-circle"></i>
+                                                          </button>
+                                                          <button class="btn btn-danger btn-sm"
+                                                            (click)="DisapproveStatus(row)">
+                                                            <i class="bi bi-x-circle"></i>
+                                                          </button>
+                                                        </div>
+                                                      } @else {
+                                                        <span class="text-danger">
+                                                          <i class="bi bi-x-circle"><br /></i>
+                                                        </span>
+                                                      }
+                                                    }
+                                                  </span>
+                                                }
+                                                @case ('isApproved') {
+                                                  <span [ngClass]="row[col] === '1' ? 'text-success' : 'text-danger'">
+                                                    {{ row[col] === '1' ? 'Approved' : 'Not Approved' }}
+                                                  </span>
+                                                }
+                                                @case ('newInformationRating') {
+                                                  <span>{{ row[col] !== null ? row[col] : 'N/A' }}</span>
+                                                }
+                                                @case ('approvalStatus') {
+                                                  <span [ngClass]="{
+                                                    'text-warning': row.isActionable == null,
+                                                    'text-success': row.isActionable == 1,
+                                                    'text-danger': row.isActionable == 0
+                                                  }">
+                                                    {{ row.isActionable == null ? 'Pending' : row.isActionable == 1 ? 'Approved' : 'Rejected' }}
+                                                  </span>
+                                                }
+                                                @default {
+                                                  <span>{{ row[col] }}</span>
+                                                }
+                                              }
+                                            </td>
+                                          }
+                                        </tr>
+                                      }
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            } @else {
+                              <div class="themeClr">
+                                <h1 class="fs-2 text-center vh-50 p-3 m-4 text-danger">No Data Found</h1>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            }
+
+          </div>
+        }
+      </div>
+
+    } @else {
+      <!-- ───────────────── Login Failed Block ───────────────── -->
+      <div class="vh-100 text-center">
+        <h3 class="text-center fs-2 m-5 text-warn pt-5">Login Failed.</h3>
+        <div class="row mt-4 mb-4">
+          <div class="col-sm-12 text-center">
+            <div class="mb-3 p-4">
+              <label class="form-label fs-4 text-warn">Forbidden Access!.</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+  </div>
+}
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     ASSIGN REVIEWER MODAL
+═══════════════════════════════════════════════════════════════════════ -->
+<div class="modal fade" id="assignReviewerModal" tabindex="-1" aria-labelledby="assignReviewerModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="assignReviewerModalLabel">Assign Reviewer</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="assignReviewer()">
+
+          <div class="mb-3">
+            <label class="form-label">Journal:</label>
+            <input type="text" class="form-control" [ngModel]="currentJournalTitle" name="JournalTitless" readonly />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Select Reviewer Type:</label>
+            <div class="d-flex gap-4">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="reviewerType" id="internalRadio" value="internal"
+                  [(ngModel)]="reviewerType" />
+                <label class="form-check-label" for="internalRadio">Internal User</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="reviewerType" id="externalRadio" value="external"
+                  [(ngModel)]="reviewerType" />
+                <label class="form-check-label" for="externalRadio">External User</label>
+              </div>
+            </div>
+          </div>
+
+          <hr />
+
+          <!-- Internal Reviewer Section -->
+          @if (reviewerType === 'internal') {
+            <div>
+              <label class="form-label">Select Internal Reviewer (Max {{ MAX_INTERNAL_REVIEWERS }}):</label>
+              <div class="input-group mb-3">
+                <select id="internalReviewerDropdown" class="form-select" [(ngModel)]="selectedReviewerId"
+                  name="internalReviewerId">
+                  <option value="" disabled>Select Reviewer</option>
+                  @for (reviewer of internalReviewerList; track reviewer.emailId) {
+                    <option [value]="reviewer.emailId">
+                      {{ reviewer.candidateName }} ({{ reviewer.emailId }})
+                    </option>
+                  }
+                </select>
+                <button type="button" class="btn btn-outline-primary"
+                  [disabled]="internalReviewersList.length >= MAX_INTERNAL_REVIEWERS"
+                  (click)="addReviewerFromDropdown()">
+                  <i class="bi bi-plus-circle"></i> Add
+                </button>
+              </div>
+
+              @if (internalReviewersList.length > 0) {
+                <table class="table table-sm table-striped">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (reviewer of internalReviewersList; track reviewer.emailId; let i = $index) {
+                      <tr>
+                        <td>{{ reviewer.candidateName }}</td>
+                        <td>{{ reviewer.emailId }}</td>
+                        <td>
+                          <button type="button" class="btn btn-sm btn-danger"
+                            (click)="removeInternalReviewer(i)">
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              }
+            </div>
+          }
+
+          <!-- External Reviewer Section -->
+          @if (reviewerType === 'external') {
+            <div>
+              <label class="form-label">External Reviewer Details (Max {{ MAX_EXTERNAL_REVIEWERS }}):</label>
+              <div class="input-group mb-3">
+                <select id="externalReviewerDropdown" class="form-select" [(ngModel)]="selectedReviewerId"
+                  name="externalReviewerId">
+                  <option value="" disabled>Select Existing Reviewer</option>
+                  @for (reviewer of externalReviewerList; track reviewer.emailId) {
+                    <option [value]="reviewer.emailId">
+                      {{ reviewer.candidateName }} ({{ reviewer.emailId }})
+                    </option>
+                  }
+                </select>
+                <button type="button" class="btn btn-outline-primary"
+                  [disabled]="externalReviewersList.length >= MAX_EXTERNAL_REVIEWERS"
+                  (click)="addReviewerFromDropdown()">
+                  <i class="bi bi-plus-circle"></i> Add
+                </button>
+              </div>
+
+              <div class="mb-3 text-end">
+                <button type="button" class="btn btn-warning btn-sm" (click)="toggleNewExternalReviewerForm()"
+                  [disabled]="externalReviewersList.length >= MAX_EXTERNAL_REVIEWERS">
+                  Did not find reviewer in list, Add New
+                </button>
+              </div>
+
+              @if (showNewExternalReviewerForm) {
+                <div class="card p-3 mb-3 border-primary">
+                  <h6 class="card-title text-primary">Add New External Reviewer Account (Requires Page Reload)</h6>
+                  <div class="row g-2 align-items-end">
+                    <div class="col-md-4">
+                      <label class="form-label">Name</label>
+                      <input type="text" class="form-control" placeholder="Name"
+                        [(ngModel)]="tempExternalUser.name" name="extName" />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Email</label>
+                      <input type="email" class="form-control" placeholder="Email"
+                        [(ngModel)]="tempExternalUser.email" name="extEmail" />
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label">Contact No</label>
+                      <input type="text" class="form-control" placeholder="Contact No"
+                        [(ngModel)]="tempExternalUser.contact" name="extContact" />
+                    </div>
+                    <div class="col-md-1">
+                      <button type="button" class="btn btn-success w-100"
+                        (click)="addNewExternalReviewerFromForm()">
+                        <i class="bi bi-check"></i> Save
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              }
+
+              @if (externalReviewersList.length > 0) {
+                <table class="table table-sm table-striped mt-3">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Contact</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (ext of externalReviewersList; track ext.email; let i = $index) {
+                      <tr>
+                        <td>{{ ext.name }}</td>
+                        <td>{{ ext.email }}</td>
+                        <td>{{ ext.contact }}</td>
+                        <td>
+                          <button type="button" class="btn btn-sm btn-danger"
+                            (click)="removeExternalReviewer(i)">
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              }
+            </div>
+          }
+
+          <div class="modal-footer mt-3">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-success"
+              [disabled]="(reviewerType === 'internal' && internalReviewersList.length === 0) || (reviewerType === 'external' && externalReviewersList.length === 0)">
+              Assign Reviewers
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     REVIEWER FORM MODAL
+═══════════════════════════════════════════════════════════════════════ -->
+<div class="modal fade" id="ReviewerModal" tabindex="-1" aria-labelledby="ReviewerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content custom-modal">
+      <div class="modal-header">
+        <h5 class="modal-title" id="ReviewerModalLabel">Reviewer Form</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="submitReviewerForm()">
+
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label for="recommendation" class="form-label">Reviewer Term</label>
+              <select class="form-select" [(ngModel)]="reviewForm.recommendation" name="recommendation" required>
+                <option value="" disabled selected>Select Term</option>
+                <option value="Minor Revisions">Minor Revisions</option>
+                <option value="Major Revisions">Major Revisions</option>
+              </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label for="rating" class="form-label">Manuscript Rating (1-10)</label>
+              <input type="number" class="form-control form-control-sm" id="rating" min="1" max="10"
+                [(ngModel)]="reviewForm.rating" name="rating" required #ratingRef="ngModel" />
+              @if (ratingRef.invalid && (ratingRef.touched || ratingRef.dirty)) {
+                <div class="text-danger">Rating is required.</div>
+              }
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Transfer Authorization Response:</label>
+              <select class="form-select form-select-sm" id="transferAuthorization"
+                [(ngModel)]="reviewForm.transferAuthorization" name="transferAuthorization" required
+                #transferAuthorizationRef="ngModel">
+                <option value="" disabled selected>Select authorization</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+              @if (transferAuthorizationRef.invalid && (transferAuthorizationRef.touched || transferAuthorizationRef.dirty)) {
+                <div class="text-danger small">Transfer Authorization is required.</div>
+              }
+            </div>
+          </div>
+
+          <!-- Reviewer Questions -->
+          <div class="row">
+            @for (question of reviewForm.questions; track $index; let i = $index) {
+              <div class="col-md-4 mb-3">
+                <label [for]="'question' + i" class="form-label mb-2">{{ question.text }}</label>
+                <select class="form-select form-select-sm" [id]="'question' + i" [(ngModel)]="question.answer"
+                  [name]="'question' + i" required #questionRef="ngModel">
+                  <option value="" disabled selected>Select</option>
+                  @for (option of question.options; track option) {
+                    <option [value]="option">{{ option }}</option>
+                  }
+                </select>
+                @if (questionRef.invalid && (questionRef.touched || questionRef.dirty)) {
+                  <div class="text-danger small">Answer is required.</div>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Final Decision -->
+          <div class="card mb-2">
+            <div class="card-header bg-light py-1 px-2">
+              <h6 class="mb-0 fs-6">Final Decision</h6>
+            </div>
+            <div class="card-body p-1">
+              <div class="row g-3">
+                <div class="col-md-4 mt-5">
+                  <label class="form-label">Comments to Author:</label>
+                  <textarea class="form-control form-control-sm" id="commentsToAuthor"
+                    [(ngModel)]="reviewForm.commentsToAuthor" name="commentsToAuthor" required minlength="50"
+                    #commentsToAuthorRef="ngModel" rows="5"></textarea>
+                  @if (commentsToAuthorRef.invalid && (commentsToAuthorRef.touched || commentsToAuthorRef.dirty)) {
+                    <div class="text-danger small">
+                      @if (commentsToAuthorRef.errors?.['required']) {
+                        <div>Comments are required.</div>
+                      }
+                      @if (commentsToAuthorRef.errors?.['minlength']) {
+                        <div>Minimum 50 characters required.</div>
+                      }
+                    </div>
+                  }
+                </div>
+
+                <div class="col-md-3 mt-5">
+                  <label class="form-label">Comments to Editor:</label>
+                  <textarea class="form-control form-control-sm" id="commentsToEditor"
+                    [(ngModel)]="reviewForm.commentsToEditor" name="commentsToEditor" required minlength="50"
+                    #commentsToEditorRef="ngModel" rows="5"></textarea>
+                  @if (commentsToEditorRef.invalid && (commentsToEditorRef.touched || commentsToEditorRef.dirty)) {
+                    <div class="text-danger small">
+                      @if (commentsToEditorRef.errors?.['required']) {
+                        <div>Comments are required.</div>
+                      }
+                      @if (commentsToEditorRef.errors?.['minlength']) {
+                        <div>Minimum 50 characters required.</div>
+                      }
+                    </div>
+                  }
+                </div>
+
+                <div class="col-md-4 mt-5">
+                  <label for="approvalAction" class="form-label">Decision</label>
+                  <select class="form-select form-select-sm" id="approvalAction"
+                    [(ngModel)]="reviewForm.approvalAction" name="approvalAction" required
+                    #approvalActionRef="ngModel">
+                    <option value="" disabled selected>Select decision</option>
+                    <option value="Accept with minor corrections">Accept with minor corrections</option>
+                    <option value="Accept with major corrections">Accept with major corrections</option>
+                    <option value="Accept in the current form">Accept in the current form</option>
+                    <option value="Editing requires">Editing requires</option>
+                  </select>
+                  @if (approvalActionRef.invalid && (approvalActionRef.touched || approvalActionRef.dirty)) {
+                    <div class="text-danger small">Approval Action is required.</div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer py-1 px-2">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm"
+              [disabled]="reviewForm.commentsToAuthor.length < 5">
+              <i class="bi bi-send-fill me-1"></i> Submit
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,132 @@
+<section>
+  <div class="container-fluid journal-details-tabs">
+    <div class="row mb-5">
+      
+      <ul class="nav-tabs border-0 d-none d-lg-flex flex-column col-lg-3" id="journal-details-tab" role="tablist">
+        @for (tab of tabs; track tab.id; let first = $first) {
+          <li>
+            <a [class.active]="first" 
+               [id]="tab.id + '-tab'" 
+               data-bs-toggle="tab" 
+               [attr.data-bs-target]="'#' + tab.paneId"
+               role="tab" 
+               [attr.aria-controls]="tab.paneId" 
+               [attr.aria-selected]="first ? 'true' : 'false'">
+              {{ tab.label }}
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="tab-content accordion col-lg-9 col-md-12" id="journal-details-tab-Content">
+        @for (item of itemsArray(); track $index) {
+          
+          <div class="tab-pane fade show active accordion-item mb-4" id="Introduction-tab-pane" role="tabpanel" aria-labelledby="Introduction-tab" tabindex="0">
+            <div id="collapseOne" class="accordion-collapse collapse show d-lg-block" data-bs-parent="#journal-details-tab-Content">
+              <div class="accordion-body accordionColor custom-scrollbar">
+                <p class="accordionColor" [innerHTML]="item.introduction"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade accordion-item mb-5" id="Scope-of-Journal-tab-pane" role="tabpanel" aria-labelledby="Scope-of-Journal-tab" tabindex="0">
+            <div id="collapseTwo" class="accordion-collapse collapse d-lg-block" data-bs-parent="#journal-details-tab-Content">
+              <div class="accordion-body accordionColor custom-scrollbar">
+                <p [innerHTML]="item.scopeofJournal" style="text-align: justify;"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade accordion-item mb-5" id="Thrust-Areas-tab-pane" role="tabpanel" aria-labelledby="Thrust-Areas-tab" tabindex="0">
+            <div id="collapseThree" class="accordion-collapse collapse d-lg-block" data-bs-parent="#journal-details-tab-Content">
+              <div class="accordion-body accordionColor custom-scrollbar">
+                <p class="container" [innerHTML]="item.thrustArea" style="text-align: justify;"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade accordion-item mb-5" id="Article-Types-tab-pane" role="tabpanel" aria-labelledby="Article-Types-tab" tabindex="0">
+            <div id="collapseFour" class="accordion-collapse collapse d-lg-block" data-bs-parent="#journal-details-tab-Content">
+              <div class="accordion-body accordionColor custom-scrollbar">
+                <p [innerHTML]="item.articleType" style="text-align: justify Pap;"></p>
+              </div>
+            </div>
+          </div>
+
+        }
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- <section>
+  <div class="container-fluid journal-details-tabs">
+    <div class="row mb-5">
+      <ul class="nav-tabs border-0 d-none d-lg-flex flex-column col-lg-3" id="journal-details-tab" role="tablist">
+        @for (tab of tabs; track tab.id) {
+          <li>
+            <a [class.active]="$first" 
+               [id]="tab.id + '-tab'" 
+               data-bs-toggle="tab" 
+               [attr.data-bs-target]="'#' + tab.id + '-tab-pane'" 
+               role="tab" 
+               [attr.aria-controls]="tab.id + '-tab-pane'" 
+               [attr.aria-selected]="$first">
+               {{ tab.label }}
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="tab-content col-lg-9 p-0" id="journal-details-tab-Content">
+        <div class="accordion accordion-flush" id="journal-details-accordion">
+          
+          @for (tab of tabs; track tab.id) {
+            <div class="accordion-item border-0">
+              <h2 class="accordion-header d-lg-none" [id]="'heading' + tab.id">
+                <button class="accordion-button" 
+                        [class.collapsed]="!$first" 
+                        type="button" 
+                        data-bs-toggle="collapse"
+                        [attr.data-bs-target]="'#collapse' + tab.id" 
+                        [attr.aria-expanded]="$first" 
+                        [attr.aria-controls]="'collapse' + tab.id">
+                  {{ tab.label }}
+                </button>
+              </h2>
+
+              <div [id]="tab.id + '-tab-pane'" 
+                   class="tab-pane fade accordion-collapse collapse"
+                   [class.show]="$first" 
+                   [class.active]="$first" 
+                   [class.d-lg-block]="$first"
+                   [id]="'collapse' + tab.id"
+                   role="tabpanel" 
+                   [attr.aria-labelledby]="tab.id + '-tab'"
+                   [attr.data-bs-parent]="'#journal-details-tab-Content'">
+                
+                <div class="accordion-body" [id]="tab.scrollId">
+                  @if (tab.id === 'Article-Types') {
+                    <p>Anticipated content, by article type include original research, short reports or letters, review articles, case studies, methodologies or method. A brief outline of the article types is given below:</p>
+                    
+                    @if (items()?.articleTypes) {
+                      <ul>
+                        @for (article of items().articleTypes.split('|'); track article) {
+                          <li>{{ article }}</li>
+                        }
+                      </ul>
+                    }
+                  } @else {
+                    <div [innerHTML]="items()?.[tab.contentKey]"></div>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->

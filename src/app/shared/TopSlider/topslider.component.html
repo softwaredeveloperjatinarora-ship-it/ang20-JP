@@ -1,0 +1,61 @@
+<div id="topSliderCarousel" class="carousel slide" data-bs-ride="carousel">
+  
+  <div class="carousel-indicators">
+    @for (slide of slides(); track $index) {
+      <button 
+        type="button" 
+        data-bs-target="#topSliderCarousel" 
+        [attr.data-bs-slide-to]="$index" 
+        [class.active]="$index === currentActiveIndex" 
+        [attr.aria-current]="$index === currentActiveIndex ? 'true' : null" 
+        [attr.aria-label]="'Slide ' + ($index + 1)"
+        (click)="setActiveSlide($index)">
+      </button>
+    }
+  </div>
+
+  <div class="carousel-inner">
+    @for (slide of slides(); track $index; let isFirst = $first) {
+      <div class="carousel-item" [class.active]="isFirst">
+        
+        @if (slide.imageUrl) {
+          <img [src]="slide.imageUrl" class="d-block w-100" [alt]="slide.title || 'Slider Image'">
+        }
+
+        <div class="carousel-caption d-none d-md-block">
+          @if (slide.title) {
+            <h5 class="slider-title">{{ slide.title }}</h5>
+          }
+          @if (slide.description) {
+            <p class="slider-desc" [innerHTML]="slide.description"></p>
+          }
+          @if (slide.actionLink) {
+            <a [routerLink]="slide.actionLink" class="btn btn-primary slider-btn">
+              {{ slide.actionText || 'Read More' }}
+            </a>
+          }
+        </div>
+
+      </div>
+    } @empty {
+      <div class="carousel-item active">
+        <div class="d-flex justify-content-center align-items-center bg-dark text-white text-center structural-fallback" style="height: 400px;">
+          <div>
+            <h5>Welcome to our Journal Platform</h5>
+            <p class="text-muted">Loading latest highlights and featured updates...</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#topSliderCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#topSliderCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+
+</div>
